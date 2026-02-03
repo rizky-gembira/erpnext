@@ -1,0 +1,36 @@
+{
+ "chart_name": "Total SKU Analtycs",
+ "chart_type": "Report",
+ "creation": "2025-10-03 03:34:07.122801",
+ "custom_options": "{}",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "filters_json": "{\r\n  \"from_date\": \"2025-09-01\",\r\n  \"to_date\": \"2025-09-30\"\r\n}",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "modified": "2025-10-08 01:41:18.269148",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Total SKU Analtycs",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "report_name": "Total SKU Analytics With Chart",
+ "roles": [],
+ "time_interval": "Yearly",
+ "timeseries": 0,
+ "timespan": "Last Year",
+ "type": "Line",
+ "use_report_chart": 0,
+ "x_field": "site",
+ "y_axis": [
+  {
+   "color": "#29CD42",
+   "y_field": "ideal_sku"
+  },
+  {
+   "y_field": "sku_2025-10-02"
+  }
+ ]
+}

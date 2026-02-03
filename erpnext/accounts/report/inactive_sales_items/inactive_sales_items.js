@@ -34,7 +34,7 @@ frappe.query_reports["Inactive Sales Items"] = {
 			fieldname: "days",
 			label: __("Days Since Last order"),
 			fieldtype: "Select",
-			options: [30, 60, 90],
+			options: [30, 60, 90, 180],
 			default: 30
 		},
 	]

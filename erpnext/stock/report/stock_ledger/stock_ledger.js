@@ -15,7 +15,7 @@ frappe.query_reports["Stock Ledger"] = {
 			"fieldname":"from_date",
 			"label": __("From Date"),
 			"fieldtype": "Date",
-			"default": frappe.datetime.add_months(frappe.datetime.get_today(), -1),
+			"default": frappe.datetime.get_today(), // modified by rizky
 			"reqd": 1
 		},
 		{

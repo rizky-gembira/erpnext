@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-05-28 23:53:53.405273",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "item_code",
+  "item_name",
+  "voucher_type",
+  "voucher_no",
+  "stock_akhir",
+  "actual_qty",
+  "total_in",
+  "total_out",
+  "note",
+  "is_root_cause"
+ ],
+ "fields": [
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item Code",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name"
+  },
+  {
+   "fieldname": "voucher_type",
+   "fieldtype": "Select",
+   "label": "Doctype",
+   "options": "\nSales Invoice\nPurchase Receipt\nStock Entry"
+  },
+  {
+   "fieldname": "voucher_no",
+   "fieldtype": "Dynamic Link",
+   "label": "Doc Link",
+   "options": "voucher_type"
+  },
+  {
+   "fieldname": "stock_akhir",
+   "fieldtype": "Float",
+   "label": "Last Op Qty"
+  },
+  {
+   "fieldname": "actual_qty",
+   "fieldtype": "Float",
+   "label": "Actual Qty"
+  },
+  {
+   "fieldname": "total_in",
+   "fieldtype": "Float",
+   "label": "Total IN"
+  },
+  {
+   "fieldname": "total_out",
+   "fieldtype": "Float",
+   "label": "Total Out"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_root_cause",
+   "fieldtype": "Check",
+   "label": "Is Root Cause"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-05-28 23:53:53.405273",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Selisih Tracking Entry",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,245 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2025-07-30 18:48:33.063164",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "tanggal",
+  "sc01",
+  "expedisi",
+  "kapal",
+  "cb01",
+  "no_kontainer",
+  "no_segel",
+  "sc11",
+  "source_warehouse",
+  "cb11",
+  "target_warehouse",
+  "sc00",
+  "ambil_data",
+  "sc02",
+  "details",
+  "sc05",
+  "total_packing",
+  "cb002",
+  "total_kubikasi",
+  "sc03",
+  "biaya_kirim",
+  "cb02",
+  "total_nilai",
+  "sc04",
+  "keterangan",
+  "amended_from",
+  "tb07"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "\nPCKL-.YY.MM.DD.-"
+  },
+  {
+   "fieldname": "tanggal",
+   "fieldtype": "Date",
+   "label": "Tanggal"
+  },
+  {
+   "fieldname": "sc01",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "expedisi",
+   "fieldtype": "Link",
+   "label": "Expedisi",
+   "options": "Expedisi"
+  },
+  {
+   "fieldname": "kapal",
+   "fieldtype": "Link",
+   "label": "Kapal",
+   "options": "Kapal"
+  },
+  {
+   "fieldname": "cb01",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_kontainer",
+   "fieldtype": "Data",
+   "label": "Nomor Kontainer"
+  },
+  {
+   "fieldname": "no_segel",
+   "fieldtype": "Data",
+   "label": "Nomor Segel"
+  },
+  {
+   "fieldname": "sc02",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_bulk_edit": 1,
+   "fieldname": "details",
+   "fieldtype": "Table",
+   "label": "Details",
+   "options": "Packing List Details"
+  },
+  {
+   "bold": 1,
+   "description": "Total nilai barang yang ada di dalam satu kontainer",
+   "fieldname": "total_nilai",
+   "fieldtype": "Currency",
+   "label": "Total Nilai"
+  },
+  {
+   "fieldname": "sc03",
+   "fieldtype": "Section Break",
+   "label": "Detail Biaya & Nilai"
+  },
+  {
+   "fieldname": "biaya_kirim",
+   "fieldtype": "Currency",
+   "label": "Biaya Kirim"
+  },
+  {
+   "fieldname": "cb02",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sc04",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Small Text",
+   "label": "Keterangan"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Packing List",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sc05",
+   "fieldtype": "Section Break",
+   "label": "Detail Packing & Kubikasi"
+  },
+  {
+   "fieldname": "sc00",
+   "fieldtype": "Section Break",
+   "label": "Ambil Data Penerimaan"
+  },
+  {
+   "fieldname": "ambil_data",
+   "fieldtype": "Button",
+   "label": "Ambil dari Purchase Receipt"
+  },
+  {
+   "fieldname": "tb07",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  },
+  {
+   "fieldname": "cb002",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_kubikasi",
+   "fieldtype": "Float",
+   "label": "Total Kubikasi (m\u00b3)\u200b"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_packing",
+   "fieldtype": "Float",
+   "label": "Packing Total (KOLI)"
+  },
+  {
+   "fieldname": "sc11",
+   "fieldtype": "Section Break",
+   "label": "Pilih Asal dan Tujuan Gudang"
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Gudang Asal",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Gudang Tujuan",
+   "options": "Warehouse",
+   "reqd": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Purchase Receipt",
+   "link_fieldname": "name",
+   "table_fieldname": "purchase_receipt"
+  },
+  {
+   "link_doctype": "Item",
+   "link_fieldname": "item_code",
+   "parent_doctype": "Packing List Details",
+   "table_fieldname": "item_code"
+  }
+ ],
+ "modified": "2025-09-01 15:55:15.654919",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Packing List",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,19 @@
+{
+ "content": null,
+ "creation": "2025-12-16 12:54:03.236257",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2025-12-16 12:54:18.989350",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "inventory-control-ce",
+ "owner": "Administrator",
+ "page_name": "inventory-control-ce",
+ "roles": [],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Inventory Control Center"
+}

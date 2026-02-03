@@ -13,6 +13,9 @@
   "naming_series",
   "supplier",
   "supplier_name",
+  "draft_po_ref",
+  "memo_supplier",
+  "supplier_price_ref",
   "order_confirmation_no",
   "order_confirmation_date",
   "get_items_from_open_material_requests",
@@ -1267,13 +1270,31 @@
    "fieldtype": "Tab Break",
    "label": "Connections",
    "show_dashboard": 1
+  },
+  {
+   "fieldname": "draft_po_ref",
+   "fieldtype": "Data",
+   "label": "Draft PO Reference",
+   "read_only": 1
+  },
+  {
+   "description": "Wajib Upload Memo / Nota Supplier",
+   "fieldname": "memo_supplier",
+   "fieldtype": "Attach",
+   "label": "Memo / Nota Supplier"
+  },
+  {
+   "fieldname": "supplier_price_ref",
+   "fieldtype": "Link",
+   "label": "Supplier Pricelist Reference",
+   "options": "Supplier Pricelist Reference"
   }
  ],
  "icon": "fa fa-file-text",
  "idx": 105,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-10-01 20:58:07.851037",
+ "modified": "2025-10-31 15:06:32.156138",
  "modified_by": "Administrator",
  "module": "Buying",
  "name": "Purchase Order",

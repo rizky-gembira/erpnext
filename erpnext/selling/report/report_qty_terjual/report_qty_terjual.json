@@ -1,0 +1,53 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2024-03-27 15:02:10.308894",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "javascript": "frappe.query_reports[\"Report Qty Terjual\"] = {\n    \"filters\": [\n        {\n            \"fieldname\": \"from_date\",\n            \"label\": __(\"From Date\"),\n            \"fieldtype\": \"Date\",\n            \"reqd\": 1\n        },\n        {\n            \"fieldname\": \"to_date\",\n            \"label\": __(\"To Date\"),\n            \"fieldtype\": \"Date\",\n            \"reqd\": 1\n        },\n        {\n            \"fieldname\": \"cost_center\",\n            \"label\": __(\"Nama Toko\"),\n            \"fieldtype\": \"Link\",\n            \"options\": \"Cost Center\"\n        },\n        {\n            \"fieldname\": \"item_code\",\n            \"label\": __(\"Item Code\"),\n            \"fieldtype\": \"Link\",\n            \"options\": \"Item\"\n        },\n        {\n            \"fieldname\": \"khusus_member\",\n            \"label\": __(\"Khusus Member\"),\n            \"fieldtype\": \"Check\",\n            \"on_change\": function () {\n                let khususMember = frappe.query_report.get_filter_value(\"khusus_member\");\n\n                if (khususMember) {\n                    frappe.query_report.set_filter_value(\"item_code\", \"10020275\");\n                }\n            }\n        },\n        {\n            \"fieldname\": \"group_by_store\",\n            \"label\": __(\"Group By Store\"),\n            \"fieldtype\": \"Check\",\n            \"on_change\": function () {\n                let groupBy = frappe.query_report.get_filter_value(\"group_by_store\");\n                let itemCode = frappe.query_report.get_filter_value(\"item_code\");\n\n                if (groupBy && !itemCode) {\n                    frappe.msgprint(\"Silakan pilih filter <b>Item Code</b> sebelum menggunakan 'Group By Store'\");\n                }\n            }\n        }\n    ]\n};\n",
+ "modified": "2025-12-27 14:17:07.198675",
+ "modified_by": "Administrator",
+ "module": "Selling",
+ "name": "Report Qty Terjual",
+ "owner": "rizkyismail.gembira@gmail.com",
+ "prepared_report": 1,
+ "query": "",
+ "ref_doctype": "Sales Invoice",
+ "report_name": "Report Qty Terjual",
+ "report_script": "columns = [\n    {\"label\": \"Item Code\", \"fieldname\": \"Item Code\", \"fieldtype\": \"Link\", \"options\": \"Item\", \"width\": 120},\n    {\"label\": \"Item Name\", \"fieldname\": \"Item Name\", \"fieldtype\": \"Data\", \"width\": 250},\n    {\"label\": \"Total Quantity Sold\", \"fieldname\": \"Total Quantity Sold\", \"width\": 150},\n    {\"label\": \"Stock UOM\", \"fieldname\": \"Stock UOM\", \"fieldtype\": \"Link\", \"options\": \"UOM\", \"width\": 100}\n]\n\nstart_date = filters.get(\"from_date\")\nend_date = filters.get(\"to_date\")\ncost_center = filters.get(\"cost_center\")\nitem_code = filters.get(\"item_code\")\ngroup_by_store = filters.get(\"group_by_store\")\nkhusus_member = filters.get(\"khusus_member\")\n\nconditions = [\"`tabSales Invoice`.`posting_date` BETWEEN %s AND %s\"]\nparams = [start_date, end_date]\n\n# Filter toko\nif cost_center:\n    conditions.append(\"`tabSales Invoice`.`cost_center` = %s\")\n    params.append(cost_center)\n\n# Filter khusus member \u2192 paksa item 10020275\nif khusus_member:\n    conditions.append(\"`tabSales Invoice Item`.`item_code` = %s\")\n    params.append(\"10020275\")\n\nelif item_code:\n    conditions.append(\"`tabSales Invoice Item`.`item_code` = %s\")\n    params.append(item_code)\n\n# Validasi group by store\nif group_by_store and not (item_code or khusus_member):\n    frappe.throw(\"Silakan pilih <b>Item Code</b> atau aktifkan <b>Khusus Member</b> terlebih dahulu\")\n\nbase_fields = \"\"\"\n    `tabItem`.`item_code` AS `Item Code`,\n    `tabItem`.`item_name` AS `Item Name`,\n    SUM(`tabSales Invoice Item`.`stock_qty`) AS `Total Quantity Sold`,\n    `tabItem`.`stock_uom` AS `Stock UOM`\n\"\"\"\n\n# Group by store\nif group_by_store:\n    base_fields += \", `tabSales Invoice`.`cost_center` AS `Cost Center`\"\n    columns = [\n        {\"label\": \"Item Code\", \"fieldname\": \"Item Code\", \"fieldtype\": \"Link\", \"options\": \"Item\", \"width\": 120},\n        {\"label\": \"Item Name\", \"fieldname\": \"Item Name\", \"fieldtype\": \"Data\", \"width\": 250},\n        {\"label\": \"Store\", \"fieldname\": \"Cost Center\", \"fieldtype\": \"Link\", \"options\": \"Cost Center\", \"width\": 200},\n        {\"label\": \"Total Quantity Sold\", \"fieldname\": \"Total Quantity Sold\", \"width\": 150},\n        {\"label\": \"Stock UOM\", \"fieldname\": \"Stock UOM\", \"fieldtype\": \"Link\", \"options\": \"UOM\", \"width\": 100}\n    ]\n\nsql_query = f\"\"\"\n    SELECT\n        {base_fields}\n    FROM\n        `tabSales Invoice Item`\n    INNER JOIN\n        `tabSales Invoice`\n        ON `tabSales Invoice`.`name` = `tabSales Invoice Item`.`parent`\n    INNER JOIN\n        `tabItem`\n        ON `tabItem`.`name` = `tabSales Invoice Item`.`item_code`\n    WHERE {\" AND \".join(conditions)}\n    GROUP BY\n        `tabItem`.`item_code`\n\"\"\"\n\nif group_by_store:\n    sql_query += \", `tabSales Invoice`.`cost_center`\"\n\nsql_query += \"\"\"\n    ORDER BY\n        `Total Quantity Sold` DESC\n\"\"\"\n\nlett = frappe.db.sql(sql_query, tuple(params), as_dict=True)\n\n# \u26a0\ufe0f PENTING UNTUK SCRIPT REPORT\ndata = columns, lett\n",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Kepala Kasir"
+  },
+  {
+   "role": "Kepala Toko"
+  },
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Employee Self Service"
+  },
+  {
+   "role": "Supervisor"
+  },
+  {
+   "role": "Stock User"
+  },
+  {
+   "role": "Purchase User"
+  }
+ ]
+}

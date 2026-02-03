@@ -1,0 +1,35 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2025-10-24 16:10:42.015648",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2025-10-25 22:28:33.287557",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Warehouse Stock Balance",
+ "owner": "Administrator",
+ "prepared_report": 1,
+ "ref_doctype": "Stock Ledger Entry",
+ "report_name": "Warehouse Stock Balance",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Stock User"
+  },
+  {
+   "role": "Supervisor"
+  },
+  {
+   "role": "Sales User"
+  }
+ ]
+}

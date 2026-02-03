@@ -1,0 +1,13 @@
+{
+ "creation": "2025-10-03 03:27:49.409494",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart Source",
+ "idx": 0,
+ "modified": "2025-10-03 03:27:49.409494",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "SKU Analisis",
+ "owner": "Administrator",
+ "source_name": "SKU Analisis",
+ "timeseries": 1
+}

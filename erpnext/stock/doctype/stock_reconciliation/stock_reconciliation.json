@@ -29,7 +29,9 @@
   "amended_from",
   "accounting_dimensions_section",
   "cost_center",
-  "dimension_col_break"
+  "dimension_col_break",
+  "sc_br",
+  "keterangan"
  ],
  "fields": [
   {
@@ -177,13 +179,23 @@
   {
    "fieldname": "column_break_12",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sc_br",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "keterangan",
+   "fieldtype": "Long Text",
+   "label": "Keterangan",
+   "reqd": 1
   }
  ],
  "icon": "fa fa-upload-alt",
  "idx": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-05-11 09:10:26.327652",
+ "modified": "2026-01-15 12:27:20.324161",
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Stock Reconciliation",

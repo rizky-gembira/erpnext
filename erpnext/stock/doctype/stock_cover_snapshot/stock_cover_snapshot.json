@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-16 11:55:44.767238",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "warehouse",
+  "actual_stock",
+  "ads_180",
+  "scd_180",
+  "reorder_level",
+  "reorder_qty",
+  "transfer_type",
+  "last_calculated"
+ ],
+ "fields": [
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "actual_stock",
+   "fieldtype": "Float",
+   "label": "Actual Stock"
+  },
+  {
+   "description": "Rata - rata penjulan harian dalam 6 bulan terakhir",
+   "fieldname": "ads_180",
+   "fieldtype": "Float",
+   "label": "ADS 180"
+  },
+  {
+   "fieldname": "scd_180",
+   "fieldtype": "Float",
+   "label": "SCD 180"
+  },
+  {
+   "fieldname": "reorder_level",
+   "fieldtype": "Float",
+   "label": "Re-order Level"
+  },
+  {
+   "fieldname": "reorder_qty",
+   "fieldtype": "Float",
+   "label": "Re-Order Qty"
+  },
+  {
+   "default": "Transfer",
+   "fieldname": "transfer_type",
+   "fieldtype": "Data",
+   "label": "Transfer Type"
+  },
+  {
+   "fieldname": "last_calculated",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Last Calculated"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item Code",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item Name"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-29 12:26:48.477482",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Stock Cover Snapshot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

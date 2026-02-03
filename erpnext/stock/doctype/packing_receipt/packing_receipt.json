@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-08-01 01:23:25.682073",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "received_on",
+  "source_packing_list",
+  "sc01",
+  "total_expected_packing",
+  "total_received_packing",
+  "column_break_kqosd",
+  "total_variance_packing",
+  "sc02",
+  "details",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PCKR-.YY.MM.DD.-"
+  },
+  {
+   "description": "Tanggal dan jam penerimaan di DC",
+   "fieldname": "received_on",
+   "fieldtype": "Datetime",
+   "label": "Received On"
+  },
+  {
+   "fieldname": "total_expected_packing",
+   "fieldtype": "Float",
+   "label": "Total Expected Packing",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_received_packing",
+   "fieldtype": "Float",
+   "label": "Total Received Packing"
+  },
+  {
+   "fieldname": "total_variance_packing",
+   "fieldtype": "Float",
+   "label": "Total Variance Packing",
+   "read_only": 1
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "Table",
+   "label": "Details Receipt",
+   "options": "Packing Receipt Details"
+  },
+  {
+   "fieldname": "sc01",
+   "fieldtype": "Section Break",
+   "label": "Perbandingan Packing"
+  },
+  {
+   "fieldname": "sc02",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "source_packing_list",
+   "fieldtype": "Link",
+   "label": "Dokumen Packing List",
+   "options": "Packing List"
+  },
+  {
+   "fieldname": "column_break_kqosd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Packing Receipt",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-08-01 03:43:53.949454",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Packing Receipt",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -34,7 +34,9 @@
   "valid_upto",
   "section_break_24",
   "note",
-  "reference"
+  "reference",
+  "tbbb01",
+  "competitor_prices"
  ],
  "fields": [
   {
@@ -214,13 +216,24 @@
    "fieldtype": "Link",
    "label": "Batch No",
    "options": "Batch"
+  },
+  {
+   "fieldname": "tbbb01",
+   "fieldtype": "Tab Break",
+   "label": "Competitor Prices"
+  },
+  {
+   "fieldname": "competitor_prices",
+   "fieldtype": "Table",
+   "label": "Competitor Prices Details",
+   "options": "Competitor Prices"
   }
  ],
  "icon": "fa fa-flag",
  "idx": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-11-15 08:26:04.041861",
+ "modified": "2025-07-30 00:37:25.309741",
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Item Price",

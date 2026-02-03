@@ -3,6 +3,8 @@
 
 
 import frappe
+import random
+import math
 from frappe import _, msgprint, throw
 from frappe.contacts.doctype.address.address import get_address_display
 from frappe.model.mapper import get_mapped_doc
@@ -11,12 +13,12 @@ from frappe.utils import add_days, cint, cstr, flt, formatdate, get_link_to_form
 
 import erpnext
 from erpnext.accounts.deferred_revenue import validate_service_stop_date
+from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import (
+	get_accounting_dimensions,
+)
 from erpnext.accounts.doctype.loyalty_program.loyalty_program import (
 	get_loyalty_program_details_with_points,
 	validate_loyalty_points,
-)
-from erpnext.accounts.doctype.repost_accounting_ledger.repost_accounting_ledger import (
-	validate_docs_for_deferred_accounting,
 )
 from erpnext.accounts.doctype.tax_withholding_category.tax_withholding_category import (
 	get_party_tax_withholding_details,
@@ -170,17 +172,23 @@ class SalesInvoice(SellingController):
 			validate_loyalty_points(self, self.loyalty_points)
 
 		self.reset_default_field_value("set_warehouse", "items", "warehouse")
-
+		#Program Diskon Darurat
+		#if self.is_return:
+			#return
+		#last_invoice = frappe.get_list("Sales Invoice", filters={"customer": self.customer, "docstatus": 1}, order_by="creation desc", limit_page_length=1)
+		#if last_invoice:
+			#last_invoice_doc = frappe.get_doc("Sales Invoice", last_invoice[0].name)
+			#if last_invoice_doc.custom_cashback > 0:
+				#self.discount_amount = last_invoice_doc.custom_cashback
+			#else:
+				#self.discount_amount = 0
+			# Set the discount_amount with custom_cashback from last invoice
+			# self.discount_amount = last_invoice_doc.custom_cashback or 0
+	
 	def validate_accounts(self):
 		self.validate_write_off_account()
 		self.validate_account_for_change_amount()
 		self.validate_income_account()
-
-	def validate_for_repost(self):
-		self.validate_write_off_account()
-		self.validate_account_for_change_amount()
-		self.validate_income_account()
-		validate_docs_for_deferred_accounting([self.name], [])
 
 	def validate_fixed_asset(self):
 		for d in self.get("items"):
@@ -246,8 +254,89 @@ class SalesInvoice(SellingController):
 		set_account_for_mode_of_payment(self)
 
 	def on_submit(self):
-		self.validate_pos_paid_amount()
+		num_lottery_numbers = 0
+		# Program Undian Gembira
+		if "Grosir" in self.customer_group:
+			grand_total = float(self.grand_total)
+			
+			if self.grand_total < 999999:
+				num_lottery_numbers = 0
+			elif self.grand_total < 2000000:
+				num_lottery_numbers = 1
+			elif self.grand_total < 3000000:
+				num_lottery_numbers = 2
+			elif self.grand_total < 4000000:
+				num_lottery_numbers = 3
+			else:
+				extra_million = int((self.grand_total - 4000000) // 1000000)
+				num_lottery_numbers = 4 + extra_million
 
+		elif "Langganan" in self.customer_group:
+			grand_total = float(self.grand_total)
+
+			if self.grand_total < 99999:
+				num_lottery_numbers = 0
+			elif self.grand_total < 200000:
+				num_lottery_numbers = 1
+			elif self.grand_total < 300000:
+				num_lottery_numbers = 2
+			elif self.grand_total < 1000000:
+				num_lottery_numbers = 3
+			else:
+				extra_million = int((self.grand_total - 1000000) // 1000000)
+				num_lottery_numbers = 4 + extra_million
+			
+			
+		suffix = 'MM'
+		if 'Toko GHW' in self.cost_center:
+			suffix = 'GHW'
+		elif 'Toko GHM' in self.cost_center:
+			suffix = 'GHM'
+		elif 'Toko GGS' in self.cost_center:
+			suffix = 'GGS'
+		elif 'Toko GHI' in self.cost_center:
+			suffix = 'GHI'
+		elif 'Toko GHTM' in self.cost_center:
+			suffix = 'GHTM'
+		elif 'Toko GHSR' in self.cost_center:
+			suffix = 'GHSR'
+		elif 'Toko GHL' in self.cost_center:
+			suffix = 'GHL'
+		elif 'Toko GRA' in self.cost_center:
+			suffix = 'GRA'
+		elif 'Toko GHDS' in self.cost_center:
+			suffix = 'GHDS'
+		elif 'Toko GHTI' in self.cost_center:
+			suffix = 'GHTI'
+		elif 'Toko GHTU' in self.cost_center:
+			suffix = 'GHTU'
+		elif 'Toko GHPD' in self.cost_center:
+			suffix = 'GHPD'
+		elif 'Toko GHKR' in self.cost_center:
+			suffix = 'GHKR'
+		elif 'Toko GHGI' in self.cost_center:
+			suffix = 'GHGI'
+		elif 'Toko GHAN' in self.cost_center:
+			suffix = 'GHAN'
+		custom_undian_gembira = ['UND-' + str(random.randint(1000000, 9999999)) + '.' + suffix + '.' for _ in range(num_lottery_numbers)]
+		lottery_numbers_str = ', '.join(custom_undian_gembira)
+		self.db_set('custom_undian_gembira', lottery_numbers_str)
+		# Program dicount darurat
+		#if "Grosir" in self.customer_group and self.customer_group != "Grosir Manado" and self.grand_total >= 5000000:
+			#cashbacks = self.grand_total * 0.05  # Calculate 5% of grand_total
+			#self.db_set('custom_cashback', cashbacks)
+		#elif "Langganan" in self.customer_group and self.customer_group != "Langganan Manado" and self.grand_total >= 100000:
+			#cashback = self.grand_total * 0.05  # Calculate 5% of grand_total
+			#self.db_set('custom_cashback', cashback)
+		self.validate_pos_paid_amount()
+		# Split the custom_undian_gembira string into a list
+		lottery_numbers_list = self.custom_undian_gembira.split(', ')
+		# Count the number of elements in the list
+		total_lottery_numbers = len(lottery_numbers_list)
+		# Set the total_nomor_undian field in the database
+		self.db_set('total_nomor_undian', total_lottery_numbers)
+		self.validate_pos_paid_amount()
+	
 		if not self.auto_repeat:
 			frappe.get_doc("Authorization Control").validate_approving_authority(
 				self.doctype, self.company, self.base_grand_total, self
@@ -261,7 +350,6 @@ class SalesInvoice(SellingController):
 
 		self.update_status_updater_args()
 		self.update_prevdoc_status()
-
 		self.update_billing_status_in_dn()
 		self.clear_unallocated_mode_of_payments()
 
@@ -311,6 +399,13 @@ class SalesInvoice(SellingController):
 
 		self.process_common_party_accounting()
 
+		has_offer_item = any(item.posa_is_offer == 1 for item in self.items)
+
+		if has_offer_item:
+			self.db_set('custom_undian_gembira', '')
+			self.db_set('total_nomor_undian', 0)
+			#return
+			
 	def validate_pos_return(self):
 		if self.is_consolidated:
 			# pos return is already validated in pos invoice
@@ -408,8 +503,6 @@ class SalesInvoice(SellingController):
 			"Repost Payment Ledger Items",
 			"Repost Accounting Ledger",
 			"Repost Accounting Ledger Items",
-			"Unreconcile Payment",
-			"Unreconcile Payment Entries",
 			"Payment Ledger Entry",
 		)
 
@@ -536,22 +629,89 @@ class SalesInvoice(SellingController):
 
 	def on_update_after_submit(self):
 		if hasattr(self, "repost_required"):
-			fields_to_check = [
-				"additional_discount_account",
-				"cash_bank_account",
-				"account_for_change_amount",
-				"write_off_account",
-				"loyalty_redemption_account",
-				"unrealized_profit_loss_account",
-			]
-			child_tables = {
-				"items": ("income_account", "expense_account", "discount_account"),
-				"taxes": ("account_head",),
-			}
-			self.needs_repost = self.check_if_fields_updated(fields_to_check, child_tables)
-			if self.needs_repost:
-				self.validate_for_repost()
-				self.db_set("repost_required", self.needs_repost)
+			needs_repost = 0
+
+			# Check if any field affecting accounting entry is altered
+			doc_before_update = self.get_doc_before_save()
+			accounting_dimensions = get_accounting_dimensions() + ["cost_center", "project"]
+
+			# Check if opening entry check updated
+			if doc_before_update.get("is_opening") != self.is_opening:
+				needs_repost = 1
+
+			if not needs_repost:
+				# Parent Level Accounts excluding party account
+				for field in (
+					"additional_discount_account",
+					"cash_bank_account",
+					"account_for_change_amount",
+					"write_off_account",
+					"loyalty_redemption_account",
+					"unrealized_profit_loss_account",
+				):
+					if doc_before_update.get(field) != self.get(field):
+						needs_repost = 1
+						break
+
+				# Check for parent accounting dimensions
+				for dimension in accounting_dimensions:
+					if doc_before_update.get(dimension) != self.get(dimension):
+						needs_repost = 1
+						break
+
+				# Check for child tables
+				if self.check_if_child_table_updated(
+					"items",
+					doc_before_update,
+					("income_account", "expense_account", "discount_account"),
+					accounting_dimensions,
+				):
+					needs_repost = 1
+
+				if self.check_if_child_table_updated(
+					"taxes", doc_before_update, ("account_head",), accounting_dimensions
+				):
+					needs_repost = 1
+
+			self.validate_accounts()
+
+			# validate if deferred revenue is enabled for any item
+			# Don't allow to update the invoice if deferred revenue is enabled
+			for item in self.get("items"):
+				if item.enable_deferred_revenue:
+					frappe.throw(
+						_(
+							"Deferred Revenue is enabled for item {0}. You cannot update the invoice after submission."
+						).format(item.item_code)
+					)
+
+			self.db_set("repost_required", needs_repost)
+
+	def check_if_child_table_updated(
+		self, child_table, doc_before_update, fields_to_check, accounting_dimensions
+	):
+		# Check if any field affecting accounting entry is altered
+		for index, item in enumerate(self.get(child_table)):
+			for field in fields_to_check:
+				if doc_before_update.get(child_table)[index].get(field) != item.get(field):
+					return True
+
+			for dimension in accounting_dimensions:
+				if doc_before_update.get(child_table)[index].get(dimension) != item.get(dimension):
+					return True
+
+		return False
+
+	@frappe.whitelist()
+	def repost_accounting_entries(self):
+		if self.repost_required:
+			self.docstatus = 2
+			self.make_gl_entries_on_cancel()
+			self.docstatus = 1
+			self.make_gl_entries()
+			self.db_set("repost_required", 0)
+		else:
+			frappe.throw(_("No updates pending for reposting"))
 
 	def set_paid_amount(self):
 		paid_amount = 0.0
@@ -1037,7 +1197,7 @@ class SalesInvoice(SellingController):
 
 	def make_customer_gl_entry(self, gl_entries):
 		# Checked both rounding_adjustment and rounded_total
-		# because rounded_total had value even before introduction of posting GLE based on rounded total
+		# because rounded_total had value even before introcution of posting GLE based on rounded total
 		grand_total = (
 			self.rounded_total if (self.rounding_adjustment and self.rounded_total) else self.grand_total
 		)
@@ -1272,7 +1432,7 @@ class SalesInvoice(SellingController):
 				if skip_change_gl_entries and payment_mode.account == self.account_for_change_amount:
 					payment_mode.base_amount -= flt(self.change_amount)
 
-				if payment_mode.base_amount:
+				if payment_mode.amount:
 					# POS, make payment entries
 					gl_entries.append(
 						self.get_gl_dict(
@@ -1434,8 +1594,6 @@ class SalesInvoice(SellingController):
 			)
 
 	def update_billing_status_in_dn(self, update_modified=True):
-		if self.is_return and not self.update_billed_amount_in_delivery_note:
-			return
 		updated_delivery_notes = []
 		for d in self.get("items"):
 			if d.dn_detail:

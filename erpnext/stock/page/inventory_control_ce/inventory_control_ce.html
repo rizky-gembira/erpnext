@@ -1,0 +1,131 @@
+<div class="inventory-scroll-wrapper">
+	<div class="inventory-horizontal">
+		{% for wh in warehouses %}
+		<div class="warehouse-card">
+			<div class="card-header">
+				<div>
+					<h4>{{ wh.warehouse }}</h4>
+					<p class="muted">Total Empty Stock: {{ wh.total }}</p>
+				</div>
+				<button
+					class="btn btn-sm btn-secondary btn-export-excel"
+					data-warehouse="{{ wh.warehouse }}">
+					Export Excel
+				</button>
+			</div>
+
+			<!-- search row -->
+			<input
+				type="text"
+				class="form-control form-control-sm table-search-input"
+				placeholder="Search item code or name..."
+			/>
+
+			<!-- scrollable table -->
+			<div class="table-scroll">
+				<table class="table table-bordered table-sm">
+					<thead>
+						<tr>
+							<th>Item Code</th>
+							<th>Item Name</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% if wh.items %}
+							{% for item in wh.items %}
+							<tr>
+								<td>
+									<a
+										href="/app/item/{{ item.item_code }}"
+										target="_blank"
+										class="item-link">
+										{{ item.item_code }}
+									</a>
+								</td>
+								<td>{{ item.item_name }}</td>
+							</tr>
+							{% endfor %}
+						{% else %}
+							<tr>
+								<td colspan="2" class="text-muted">No empty stock</td>
+							</tr>
+						{% endif %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+		{% endfor %}
+	</div>
+</div>
+
+<style>
+.inventory-scroll-wrapper {
+	overflow-x: auto;
+	padding-bottom: 8px;
+}
+
+.inventory-horizontal {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.warehouse-card {
+	min-width: 360px;
+	max-width: 360px;
+	flex-shrink: 0;
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	padding: 12px;
+	background: var(--card-bg);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.warehouse-card h4 {
+	margin-bottom: 4px;
+	font-size: 14px;
+}
+
+.muted {
+	color: var(--text-muted);
+	font-size: 12px;
+	margin-bottom: 0;
+}
+
+/* search */
+.table-search-input {
+	margin-bottom: 4px;
+}
+
+/* scrollable table */
+.table-scroll {
+	max-height: 360px;
+	overflow-y: auto;
+	border-top: 1px solid var(--border-color);
+}
+
+.table-scroll thead th {
+	position: sticky;
+	top: 0;
+	background: var(--card-bg);
+	z-index: 1;
+}
+
+.item-link {
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.item-link:hover {
+	text-decoration: underline;
+}
+</style>

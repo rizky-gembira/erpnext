@@ -20,6 +20,7 @@
   "sales_invoice_no",
   "pick_list",
   "purchase_receipt_no",
+  "packing_receipt_no",
   "col2",
   "company",
   "posting_date",
@@ -672,6 +673,12 @@
   {
    "fieldname": "column_break_eaoa",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "packing_receipt_no",
+   "fieldtype": "Link",
+   "label": "Packing Receipt No",
+   "options": "Packing List"
   }
  ],
  "icon": "fa fa-file-text",
@@ -679,7 +686,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-06-19 18:23:40.748114",
+ "modified": "2025-08-01 03:58:54.685425",
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Stock Entry",
